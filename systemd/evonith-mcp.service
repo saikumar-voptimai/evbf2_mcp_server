@@ -1,0 +1,27 @@
+[Unit]
+Description=Evonith MCP Server
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=pi
+WorkingDirectory=/home/pi/evonith/mcp_servers_evonith
+EnvironmentFile=/home/pi/evonith/mcp_servers_evonith/.env
+
+# Use the venv created by uv
+ExecStart=/home/pi/evonith/mcp_servers_evonith/.venv/bin/evonith-mcp
+
+Restart=on-failure
+RestartSec=10
+StandardOutput=journal
+StandardError=journal
+SyslogIdentifier=evonith-mcp
+
+# Security hardening
+NoNewPrivileges=true
+ProtectSystem=strict
+ReadWritePaths=/home/pi/evonith/mcp_servers_evonith
+
+[Install]
+WantedBy=multi-user.target
